@@ -9,12 +9,12 @@ import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 import javax.swing.JPanel;
 import javax.swing.Timer;
 
 // This panel handles most of the game: drawing, movement, and key input.
-// For this first version, it just shows a snake that you can move around.
 public class GamePanel extends JPanel implements ActionListener {
 
     // Board size settings
@@ -29,8 +29,10 @@ public class GamePanel extends JPanel implements ActionListener {
 
     // The snake is a list of points. Index 0 is the head.
     private List<Point> snake;
+    private Point food;
     private String direction;
     private Timer timer;
+    private Random random;
 
     public GamePanel() {
         setPreferredSize(new Dimension(PANEL_WIDTH, PANEL_HEIGHT));
@@ -39,6 +41,7 @@ public class GamePanel extends JPanel implements ActionListener {
 
         addKeyListener(new SnakeKeyAdapter());
 
+        random = new Random();
         setupGame();
 
         // The timer makes the snake move every TIMER_DELAY milliseconds
@@ -46,7 +49,7 @@ public class GamePanel extends JPanel implements ActionListener {
         timer.start();
     }
 
-    // Sets up the snake in the middle of the board
+    // Sets up the snake and the first piece of food
     private void setupGame() {
         snake = new ArrayList<Point>();
 
@@ -59,6 +62,32 @@ public class GamePanel extends JPanel implements ActionListener {
         snake.add(new Point(startColumn - 2, startRow));   // tail
 
         direction = "RIGHT";
+        spawnFood();
+    }
+
+    // Picks a random spot for the food that is not on the snake
+    private void spawnFood() {
+        int x;
+        int y;
+        Point newFood;
+
+        do {
+            x = random.nextInt(BOARD_COLUMNS);
+            y = random.nextInt(BOARD_ROWS);
+            newFood = new Point(x, y);
+        } while (isOnSnake(newFood));
+
+        food = newFood;
+    }
+
+    // Checks if a point is currently part of the snake
+    private boolean isOnSnake(Point point) {
+        for (int i = 0; i < snake.size(); i++) {
+            if (snake.get(i).equals(point)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     // Moves the snake one square in the current direction
@@ -92,10 +121,15 @@ public class GamePanel extends JPanel implements ActionListener {
         }
 
         Point newHead = new Point(newX, newY);
-
-        // Add the new head and remove the last piece so it stays the same length
         snake.add(0, newHead);
-        snake.remove(snake.size() - 1);
+
+        // If the snake eats the food, grow and make a new food.
+        // If not, remove the tail so the length stays the same.
+        if (newHead.equals(food)) {
+            spawnFood();
+        } else {
+            snake.remove(snake.size() - 1);
+        }
     }
 
     @Override
@@ -109,6 +143,7 @@ public class GamePanel extends JPanel implements ActionListener {
         super.paintComponent(g);
 
         drawBoard(g);
+        drawFood(g);
         drawSnake(g);
         drawInstructions(g);
     }
@@ -123,6 +158,14 @@ public class GamePanel extends JPanel implements ActionListener {
 
         for (int y = 0; y <= PANEL_HEIGHT; y += TILE_SIZE) {
             g.drawLine(0, y, PANEL_WIDTH, y);
+        }
+    }
+
+    // Draws the food
+    private void drawFood(Graphics g) {
+        if (food != null) {
+            g.setColor(Color.RED);
+            g.fillOval(food.x * TILE_SIZE, food.y * TILE_SIZE, TILE_SIZE, TILE_SIZE);
         }
     }
 

@@ -28,3 +28,28 @@ This log records actual development progress for the CS120 Snake Game project.
 
 ### Notes / next planned work
 - Stage 2 (next): implement food spawning/collection and snake growth, then update log and commit/push tested work.
+
+## 2027-01-01 (Stage 2 – Food spawning, collection, and growth)
+
+**OpenCode automation involvement:** This entry was produced during a scheduled OpenCode automation session (Stage 2) targeting the project's existing OpenCode session, working in `C:\Users\owenb\source\CS120-Snake-Game`.
+
+### What was inspected (actual state)
+- Confirmed repo was clean on `master` and up to date with `origin/master` before changes.
+- Confirmed Stage 1 docs/log existed (`PROJECT_PROPOSAL.md`, `DESIGN.md`, `DEVELOPMENT_LOG.md`, updated `README.md`).
+- Reviewed `src/GamePanel.java` and confirmed baseline still had wrap-around movement and no food/growth logic.
+
+### Changes made
+- Updated `src/GamePanel.java` to add food support:
+  - Added `food` (Point), `Random`, and `spawnFood()` to place food at a random board tile not currently occupied by the snake.
+  - Added `isOnSnake(Point)` helper.
+  - Updated movement logic so when the snake head reaches the food, the snake grows (tail is not removed) and a new food piece is spawned.
+  - Added `drawFood(Graphics)` to draw food as a red oval.
+- Kept existing controls and wrap-around behavior unchanged (collision/game-over/score/restart are intentionally left for later stages).
+
+### Verification / test results (actual)
+- Compile: `javac -d bin src/SnakeGame.java src/GamePanel.java` → exit code 0 (success), no compiler errors.
+- Smoke run: launched with `java -cp bin SnakeGame` using a background process; process remained running for ~3 seconds (window launched, no immediate crash), then was stopped manually.
+- Manual interactive gameplay (eating food/growth over time) was not automated in this environment; logic was implemented and compile/smoke-run verified.
+
+### Notes / next planned work
+- Stage 3 (next): add wall/self collision detection, scoring, and game-over state/display (and replace wrap-around as appropriate for classic Snake).
