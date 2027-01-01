@@ -32,5 +32,10 @@ java -cp bin SnakeGame
 - Left Arrow: move left
 - Right Arrow: move right
 
+## Documentation
+- `PROJECT_PROPOSAL.md` – project goal, scope, and planned milestones
+- `DESIGN.md` – class responsibilities and planned design
+- `DEVELOPMENT_LOG.md` – actual development progress and test results
+
 ## Notes
 This project is being developed in small milestones. Each GitHub commit represents real progress on the game.
