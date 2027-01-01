@@ -22,5 +22,9 @@ This log records actual development progress for the CS120 Snake Game project.
 - Compile: `javac -d bin src/SnakeGame.java src/GamePanel.java` → exit code 0 (success), no compiler errors.
 - Smoke run: launched with `java -cp bin SnakeGame` using a background process; process remained running for ~2 seconds (window launched, no immediate crash), then was stopped manually for the check. No interactive gameplay test automation was performed beyond this launch smoke test.
 
+### Follow-up (same day, small readability pass)
+- Made small comment/wording tweaks in `SnakeGame.java` and `GamePanel.java` to make the baseline code read more naturally (no behavior changes).
+- Verification after tweak: `javac -d bin src/SnakeGame.java src/GamePanel.java` → exit code 0; smoke run launched and stayed running ~2 seconds, then was stopped manually.
+
 ### Notes / next planned work
 - Stage 2 (next): implement food spawning/collection and snake growth, then update log and commit/push tested work.

@@ -1,9 +1,7 @@
 import javax.swing.JFrame;
 
-/**
- * SnakeGame is the main entry point for the CS 120 Snake Game project.
- * It creates the game window and adds the game panel.
- */
+// Main class for the Snake game project.
+// It just sets up the window and starts the game panel.
 public class SnakeGame {
 
     public static void main(String[] args) {
@@ -17,7 +15,7 @@ public class SnakeGame {
         frame.setLocationRelativeTo(null);
         frame.setVisible(true);
 
-        // Make sure the panel has focus so arrow keys work right away
+        // This helps the arrow keys work as soon as the window opens
         gamePanel.requestFocusInWindow();
     }
 }
